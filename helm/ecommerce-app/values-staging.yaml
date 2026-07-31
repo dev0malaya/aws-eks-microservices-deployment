@@ -1,0 +1,21 @@
+environment: staging
+
+hpa:
+  enabled: true
+  targetCPUUtilizationPercentage: 75
+  minReplicas: 2
+  maxReplicas: 5
+
+services:
+  frontend:
+    replicas: 2
+  authService:
+    replicas: 2
+  productService:
+    replicas: 2
+  orderService:
+    replicas: 2
+  paymentService:
+    replicas: 2
+  notificationService:
+    replicas: 2

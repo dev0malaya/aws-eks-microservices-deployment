@@ -1,0 +1,99 @@
+environment: production
+imageRegistry: ghcr.io/dev0malaya
+
+ingress:
+  enabled: true
+  className: nginx
+  host: ecommerce.dev0malaya.com
+  tlsSecretName: ecommerce-tls-cert
+
+hpa:
+  enabled: true
+  targetCPUUtilizationPercentage: 70
+  minReplicas: 2
+  maxReplicas: 10
+
+services:
+  frontend:
+    enabled: true
+    repository: ghcr.io/dev0malaya/frontend
+    tag: v1.0.0
+    port: 3000
+    replicas: 2
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+  authService:
+    enabled: true
+    repository: ghcr.io/dev0malaya/auth-service
+    tag: v1.0.0
+    port: 5001
+    replicas: 2
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+  productService:
+    enabled: true
+    repository: ghcr.io/dev0malaya/product-service
+    tag: v1.0.0
+    port: 5002
+    replicas: 2
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+  orderService:
+    enabled: true
+    repository: ghcr.io/dev0malaya/order-service
+    tag: v1.0.0
+    port: 5003
+    replicas: 2
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+  paymentService:
+    enabled: true
+    repository: ghcr.io/dev0malaya/payment-service
+    tag: v1.0.0
+    port: 5004
+    replicas: 2
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+  notificationService:
+    enabled: true
+    repository: ghcr.io/dev0malaya/notification-service
+    tag: v1.0.0
+    port: 5005
+    replicas: 2
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi

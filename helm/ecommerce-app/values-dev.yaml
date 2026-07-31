@@ -1,0 +1,24 @@
+environment: development
+
+hpa:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 2
+
+services:
+  frontend:
+    replicas: 1
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+  authService:
+    replicas: 1
+  productService:
+    replicas: 1
+  orderService:
+    replicas: 1
+  paymentService:
+    replicas: 1
+  notificationService:
+    replicas: 1

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "ecommerce-app.fullname" . }}-config
+  labels:
+    {{- include "ecommerce-app.labels" . | nindent 4 }}
+data:
+  APP_ENV: {{ .Values.environment | quote }}
+  LOG_LEVEL: "info"
+  AUTH_SERVICE_URL: "http://{{ include "ecommerce-app.fullname" . }}-auth-service:5001"
+  PRODUCT_SERVICE_URL: "http://{{ include "ecommerce-app.fullname" . }}-product-service:5002"
+  ORDER_SERVICE_URL: "http://{{ include "ecommerce-app.fullname" . }}-order-service:5003"
+  PAYMENT_SERVICE_URL: "http://{{ include "ecommerce-app.fullname" . }}-payment-service:5004"
+  NOTIFICATION_SERVICE_URL: "http://{{ include "ecommerce-app.fullname" . }}-notification-service:5005"

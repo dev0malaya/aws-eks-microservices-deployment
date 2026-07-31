@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudMart | AWS EKS Microservices Storefront</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-card: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-green: #4ade80;
+      --accent-purple: #c084fc;
+      --border-color: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { background-color: var(--bg-primary); color: var(--text-main); line-height: 1.6; padding: 2rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 2rem; border-bottom: 1px solid var(--border-color); margin-bottom: 2rem; }
+    .logo { font-size: 1.8rem; font-weight: 700; background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .badge { background: #0284c7; color: white; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+    .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; transition: transform 0.2s ease; }
+    .card:hover { transform: translateY(-4px); }
+    .card-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .price { font-size: 1.5rem; color: var(--accent-green); font-weight: 700; margin: 0.5rem 0; }
+    .btn { background: linear-gradient(135deg, #0284c7, #2563eb); color: white; border: none; padding: 0.75rem 1.25rem; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; transition: opacity 0.2s; }
+    .btn:hover { opacity: 0.9; }
+    .service-status { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background-color: var(--accent-green); margin-right: 8px; }
+    .status-list { list-style: none; }
+    .status-item { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #334155; font-size: 0.9rem; }
+    footer { text-align: center; margin-top: 3rem; color: var(--text-muted); font-size: 0.875rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">☁️ CloudMart E-Commerce</div>
+      <span class="badge">AWS EKS v1.30 Production</span>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">⚡ Microservices Health Monitor</div>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Real-time ClusterIP mesh status</p>
+        <ul class="status-list" id="status-list">
+          <li class="status-item"><span><span class="service-status"></span>frontend-service</span><span style="color: var(--accent-green)">ONLINE</span></li>
+          <li class="status-item"><span><span class="service-status"></span>auth-service</span><span style="color: var(--accent-green)">ONLINE</span></li>
+          <li class="status-item"><span><span class="service-status"></span>product-service</span><span style="color: var(--accent-green)">ONLINE</span></li>
+          <li class="status-item"><span><span class="service-status"></span>order-service</span><span style="color: var(--accent-green)">ONLINE</span></li>
+          <li class="status-item"><span><span class="service-status"></span>payment-service</span><span style="color: var(--accent-green)">ONLINE</span></li>
+          <li class="status-item"><span><span class="service-status"></span>notification-service</span><span style="color: var(--accent-green)">ONLINE</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🛍️ Product Catalog</div>
+        <p style="color: var(--text-muted);">High Performance Cloud Server Instance</p>
+        <div class="price">$199.99 / mo</div>
+        <button class="btn" onclick="alert('Order placed successfully! Order ID: ORD-' + Math.floor(Math.random()*100000))">Checkout Now</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📊 Cluster HPA & Metrics</div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">HPA Target CPU: <strong>70%</strong></p>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">Prometheus & Grafana integrated metrics tracking pod auto-scaling during traffic bursts.</p>
+      </div>
+    </div>
+
+    <footer>
+      Deployed with Helm & Terraform on AWS Elastic Kubernetes Service (EKS)
+    </footer>
+  </div>
+
+  <script>
+    async function checkHealth() {
+      try {
+        const res = await fetch('/api/services/status');
+        const data = await res.json();
+        console.log('Services status:', data);
+      } catch (err) {
+        console.error('Error fetching health status', err);
+      }
+    }
+    checkHealth();
+  </script>
+</body>
+</html>

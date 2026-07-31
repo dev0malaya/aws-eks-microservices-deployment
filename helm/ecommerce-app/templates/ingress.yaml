@@ -1,0 +1,65 @@
+{{- if .Values.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "ecommerce-app.fullname" . }}-ingress
+  labels:
+    {{- include "ecommerce-app.labels" . | nindent 4 }}
+  annotations:
+    kubernetes.io/ingress.class: {{ .Values.ingress.className | default "nginx" | quote }}
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    external-dns.alpha.kubernetes.io/hostname: {{ .Values.ingress.host | quote }}
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: {{ .Values.ingress.className | default "nginx" }}
+  tls:
+    - hosts:
+        - {{ .Values.ingress.host }}
+      secretName: {{ .Values.ingress.tlsSecretName }}
+  rules:
+    - host: {{ .Values.ingress.host }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "ecommerce-app.fullname" . }}-frontend
+                port:
+                  number: 3000
+          - path: /api/v1/auth
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "ecommerce-app.fullname" . }}-auth-service
+                port:
+                  number: 5001
+          - path: /api/v1/products
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "ecommerce-app.fullname" . }}-product-service
+                port:
+                  number: 5002
+          - path: /api/v1/orders
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "ecommerce-app.fullname" . }}-order-service
+                port:
+                  number: 5003
+          - path: /api/v1/payments
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "ecommerce-app.fullname" . }}-payment-service
+                port:
+                  number: 5004
+          - path: /api/v1/notifications
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "ecommerce-app.fullname" . }}-notification-service
+                port:
+                  number: 5005
+{{- end }}
